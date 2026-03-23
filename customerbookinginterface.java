@@ -18,7 +18,7 @@ public class customerbookinginterface extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(customerbookinginterface.class.getName());
 
     /**
-     * Creates new form customerbookinginterface
+     * Creates new form  
      */
     Connection cn ;
     PreparedStatement pst;
@@ -44,26 +44,40 @@ public class customerbookinginterface extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
-        jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
-        jTextField5 = new javax.swing.JTextField();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        customername = new javax.swing.JTextField();
+        bookingid = new javax.swing.JTextField();
+        roomno = new javax.swing.JTextField();
+        noofnights = new javax.swing.JTextField();
+        customerid = new javax.swing.JTextField();
+        roomtype = new javax.swing.JComboBox<>();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        jButton7 = new javax.swing.JButton();
-        jButton8 = new javax.swing.JButton();
+        table = new javax.swing.JTable();
+        submit = new javax.swing.JButton();
+        getpreviousrecord = new javax.swing.JButton();
+        getlastrecord = new javax.swing.JButton();
+        getnextrecord = new javax.swing.JButton();
+        update = new javax.swing.JButton();
+        delete = new javax.swing.JButton();
+        getalltablerecords = new javax.swing.JButton();
+        getallrecords = new javax.swing.JButton();
+        getfirstrecord = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
+        jMenuItem1 = new javax.swing.JMenuItem();
+        jMenuItem2 = new javax.swing.JMenuItem();
+        jMenuItem3 = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
+        jMenuItem4 = new javax.swing.JMenuItem();
+        jMenuItem5 = new javax.swing.JMenuItem();
+        jMenuItem7 = new javax.swing.JMenuItem();
+        jMenuItem6 = new javax.swing.JMenuItem();
+        jMenuItem12 = new javax.swing.JMenuItem();
         jMenu3 = new javax.swing.JMenu();
+        jMenuItem8 = new javax.swing.JMenuItem();
+        jMenu4 = new javax.swing.JMenu();
+        jMenuItem9 = new javax.swing.JMenuItem();
+        jMenu5 = new javax.swing.JMenu();
+        jMenuItem10 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -81,46 +95,109 @@ public class customerbookinginterface extends javax.swing.JFrame {
 
         jLabel7.setText("Customer Room Booking");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Basic", "Double", "Large", "Presidential" }));
+        roomtype.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Basic", "Double", "Large", "Presidential" }));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+
             },
             new String [] {
                 "Customer Name", "BookingID", "RoomNo", "No of Nights", "CustomerID", "Type of Room"
             }
         ));
-        jTable1.setDoubleBuffered(true);
-        jScrollPane1.setViewportView(jTable1);
+        table.setDoubleBuffered(true);
+        table.setRequestFocusEnabled(false);
+        jScrollPane1.setViewportView(table);
 
-        jButton1.setText("jButton1");
+        submit.setText("Submit");
+        submit.addActionListener(this::submitActionPerformed);
 
-        jButton2.setText("jButton2");
+        getpreviousrecord.setText("getPreviousRecord");
+        getpreviousrecord.addActionListener(this::getpreviousrecordActionPerformed);
 
-        jButton3.setText("jButton3");
+        getlastrecord.setText("getLastRecord");
+        getlastrecord.addActionListener(this::getlastrecordActionPerformed);
 
-        jButton4.setText("jButton4");
+        getnextrecord.setText("getNextRecord");
+        getnextrecord.addActionListener(this::getnextrecordActionPerformed);
 
-        jButton5.setText("jButton5");
+        update.setText("update");
+        update.addActionListener(this::updateActionPerformed);
 
-        jButton6.setText("jButton6");
+        delete.setText("delete");
+        delete.addActionListener(this::deleteActionPerformed);
 
-        jButton7.setText("jButton7");
+        getalltablerecords.setText("getAllTableRecords");
+        getalltablerecords.addActionListener(this::getalltablerecordsActionPerformed);
 
-        jButton8.setText("jButton8");
+        getallrecords.setText("getAllRecords");
+        getallrecords.addActionListener(this::getallrecordsActionPerformed);
+
+        getfirstrecord.setText("getFirstRecord");
+        getfirstrecord.addActionListener(this::getfirstrecordActionPerformed);
 
         jMenu1.setText("File");
+
+        jMenuItem1.setText("Save");
+        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
+        jMenu1.add(jMenuItem1);
+
+        jMenuItem2.setText("Update");
+        jMenuItem2.addActionListener(this::jMenuItem2ActionPerformed);
+        jMenu1.add(jMenuItem2);
+
+        jMenuItem3.setText("Delete");
+        jMenuItem3.addActionListener(this::jMenuItem3ActionPerformed);
+        jMenu1.add(jMenuItem3);
+
         jMenuBar1.add(jMenu1);
 
-        jMenu2.setText("jMenu2");
+        jMenu2.setText("Retrieve");
+
+        jMenuItem4.setText("FirstRecord");
+        jMenuItem4.addActionListener(this::jMenuItem4ActionPerformed);
+        jMenu2.add(jMenuItem4);
+
+        jMenuItem5.setText("LastRecord");
+        jMenuItem5.addActionListener(this::jMenuItem5ActionPerformed);
+        jMenu2.add(jMenuItem5);
+
+        jMenuItem7.setText("Nextrecord");
+        jMenuItem7.addActionListener(this::jMenuItem7ActionPerformed);
+        jMenu2.add(jMenuItem7);
+
+        jMenuItem6.setText("Previousrecord");
+        jMenuItem6.addActionListener(this::jMenuItem6ActionPerformed);
+        jMenu2.add(jMenuItem6);
+
+        jMenuItem12.setText("DisplayAllrecords");
+        jMenuItem12.addActionListener(this::jMenuItem12ActionPerformed);
+        jMenu2.add(jMenuItem12);
+
         jMenuBar1.add(jMenu2);
 
-        jMenu3.setText("jMenu3");
+        jMenu3.setText("Table");
+
+        jMenuItem8.setText("ShowTable");
+        jMenuItem8.addActionListener(this::jMenuItem8ActionPerformed);
+        jMenu3.add(jMenuItem8);
+
         jMenuBar1.add(jMenu3);
+
+        jMenu4.setText("Print");
+
+        jMenuItem9.setText("PrintRecords");
+        jMenu4.add(jMenuItem9);
+
+        jMenuBar1.add(jMenu4);
+
+        jMenu5.setText("Exit");
+
+        jMenuItem10.setText("Close");
+        jMenuItem10.addActionListener(this::jMenuItem10ActionPerformed);
+        jMenu5.add(jMenuItem10);
+
+        jMenuBar1.add(jMenu5);
 
         setJMenuBar(jMenuBar1);
 
@@ -129,52 +206,53 @@ public class customerbookinginterface extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(35, 35, 35)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jButton3)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButton4))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jButton1)
-                                .addGap(62, 62, 62)
-                                .addComponent(jButton2)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addComponent(jButton7)
-                                .addGap(57, 57, 57)
-                                .addComponent(jButton5))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addComponent(jButton8)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButton6))))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(10, 10, 10)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(6, 6, 6)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jTextField5)
-                            .addComponent(jTextField1)
-                            .addComponent(jTextField2)
-                            .addComponent(jTextField3)
-                            .addComponent(jTextField4)
-                            .addComponent(jComboBox1, 0, 132, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 115, Short.MAX_VALUE)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 611, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(25, 25, 25))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(381, 381, 381))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(35, 35, 35)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(getfirstrecord, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGap(834, 834, 834))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(10, 10, 10)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(6, 6, 6)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(customerid)
+                                    .addComponent(customername)
+                                    .addComponent(bookingid)
+                                    .addComponent(roomno)
+                                    .addComponent(noofnights)
+                                    .addComponent(roomtype, 0, 132, Short.MAX_VALUE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 115, Short.MAX_VALUE)
+                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 611, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addComponent(submit, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(265, 265, 265)
+                                .addComponent(getalltablerecords)
+                                .addGap(35, 35, 35)
+                                .addComponent(update)
+                                .addGap(61, 61, 61)
+                                .addComponent(delete)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGap(25, 25, 25))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(getlastrecord, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(getnextrecord, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(getpreviousrecord, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 135, Short.MAX_VALUE)
+                            .addComponent(getallrecords, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -184,49 +262,151 @@ public class customerbookinginterface extends javax.swing.JFrame {
                         .addGap(91, 91, 91)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel1)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(customername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(28, 28, 28)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel2)
-                            .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(bookingid, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(26, 26, 26)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel3)
-                            .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(roomno, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(22, 22, 22)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel4)
-                            .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(noofnights, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(32, 32, 32)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel6)
-                            .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(customerid, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(41, 41, 41)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel5)
-                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(roomtype, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jLabel7)
                         .addGap(18, 18, 18)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 319, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(27, 27, 27)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2)
-                    .addComponent(jButton5)
-                    .addComponent(jButton7))
-                .addGap(33, 33, 33)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton3)
-                    .addComponent(jButton4)
-                    .addComponent(jButton6)
-                    .addComponent(jButton8))
-                .addContainerGap(117, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(27, 27, 27)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(update)
+                            .addComponent(getalltablerecords)
+                            .addComponent(delete)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(submit)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(getfirstrecord)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(getlastrecord)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(getnextrecord)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(getpreviousrecord)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(getallrecords)
+                .addContainerGap(10, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void getpreviousrecordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_getpreviousrecordActionPerformed
+        // TODO add your handling code here:
+        getPreviousRecord();
+    }//GEN-LAST:event_getpreviousrecordActionPerformed
+
+    private void submitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitActionPerformed
+        // TODO add your handling code here:
+        insertrecord();
+    }//GEN-LAST:event_submitActionPerformed
+
+    private void getfirstrecordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_getfirstrecordActionPerformed
+        // TODO add your handling code here:
+        getfirstRecord();
+    }//GEN-LAST:event_getfirstrecordActionPerformed
+
+    private void getlastrecordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_getlastrecordActionPerformed
+        // TODO add your handling code here:
+        getLastRecord();
+    }//GEN-LAST:event_getlastrecordActionPerformed
+
+    private void getnextrecordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_getnextrecordActionPerformed
+        // TODO add your handling code here:
+        getNextRecord();
+    }//GEN-LAST:event_getnextrecordActionPerformed
+
+    private void getallrecordsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_getallrecordsActionPerformed
+        // TODO add your handling code here:
+        getAllRecords();
+    }//GEN-LAST:event_getallrecordsActionPerformed
+
+    private void getalltablerecordsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_getalltablerecordsActionPerformed
+        // TODO add your handling code here:
+        getAllTableRecords();
+    }//GEN-LAST:event_getalltablerecordsActionPerformed
+
+    private void updateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateActionPerformed
+        // TODO add your handling code here:
+        updateRecord();
+    }//GEN-LAST:event_updateActionPerformed
+
+    private void deleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteActionPerformed
+        // TODO add your handling code here:
+        deleteRecord();
+    }//GEN-LAST:event_deleteActionPerformed
+
+    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
+        // TODO add your handling code here:
+        deleteRecord();
+    }//GEN-LAST:event_jMenuItem3ActionPerformed
+
+    private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
+        // TODO add your handling code here:
+        getLastRecord();
+    }//GEN-LAST:event_jMenuItem5ActionPerformed
+
+    private void jMenuItem10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem10ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem10ActionPerformed
+
+    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+        // TODO add your handling code here:
+        insertrecord();
+    }//GEN-LAST:event_jMenuItem1ActionPerformed
+
+    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+        // TODO add your handling code here:
+        updateRecord();
+    }//GEN-LAST:event_jMenuItem2ActionPerformed
+
+    private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
+        // TODO add your handling code here:
+        getfirstRecord();
+    }//GEN-LAST:event_jMenuItem4ActionPerformed
+
+    private void jMenuItem7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem7ActionPerformed
+        // TODO add your handling code here:
+        getNextRecord();
+    }//GEN-LAST:event_jMenuItem7ActionPerformed
+
+    private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
+        // TODO add your handling code here:
+        getPreviousRecord();
+    }//GEN-LAST:event_jMenuItem6ActionPerformed
+
+    private void jMenuItem12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem12ActionPerformed
+        // TODO add your handling code here:
+        getAllRecords();
+    }//GEN-LAST:event_jMenuItem12ActionPerformed
+
+    private void jMenuItem8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem8ActionPerformed
+        // TODO add your handling code here:
+        getAllTableRecords();
+    }//GEN-LAST:event_jMenuItem8ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -254,15 +434,16 @@ public class customerbookinginterface extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
-    private javax.swing.JButton jButton8;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JTextField bookingid;
+    private javax.swing.JTextField customerid;
+    private javax.swing.JTextField customername;
+    private javax.swing.JButton delete;
+    private javax.swing.JButton getallrecords;
+    private javax.swing.JButton getalltablerecords;
+    private javax.swing.JButton getfirstrecord;
+    private javax.swing.JButton getlastrecord;
+    private javax.swing.JButton getnextrecord;
+    private javax.swing.JButton getpreviousrecord;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -273,14 +454,27 @@ public class customerbookinginterface extends javax.swing.JFrame {
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu3;
+    private javax.swing.JMenu jMenu4;
+    private javax.swing.JMenu jMenu5;
     private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JMenuItem jMenuItem10;
+    private javax.swing.JMenuItem jMenuItem12;
+    private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenuItem jMenuItem3;
+    private javax.swing.JMenuItem jMenuItem4;
+    private javax.swing.JMenuItem jMenuItem5;
+    private javax.swing.JMenuItem jMenuItem6;
+    private javax.swing.JMenuItem jMenuItem7;
+    private javax.swing.JMenuItem jMenuItem8;
+    private javax.swing.JMenuItem jMenuItem9;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
+    private javax.swing.JTextField noofnights;
+    private javax.swing.JTextField roomno;
+    private javax.swing.JComboBox<String> roomtype;
+    private javax.swing.JButton submit;
+    private javax.swing.JTable table;
+    private javax.swing.JButton update;
     // End of variables declaration//GEN-END:variables
 
     private void myconnection() {
@@ -295,4 +489,172 @@ public class customerbookinginterface extends javax.swing.JFrame {
             e.printStackTrace();
         }
     }
+
+    private void insertrecord() {
+       try {
+           pst=cn.prepareStatement("INSERT INTO BOOKINGINFO VALUES(?,?,?,?,?,?)");
+           pst.setString(1, customername.getText());
+           pst.setString(2, bookingid.getText());
+           pst.setString(3, roomno.getText());
+           String nights = noofnights.getText();
+            // This if statement prevents the user from entering 0 as no of nights
+            if (nights.equals("0") ) {
+                JOptionPane.showMessageDialog(null, "Oops! Zero nights? Are you just visiting for a high-five?,Please enter authentic no of nights");
+                noofnights.setText(null);   // This sets the field to null to enable reentry cl
+                noofnights.requestFocus(); // This puts the typing cursor back in the box automatically
+    
+            return; // Stop the code here
+            }
+           pst.setString(4, noofnights.getText());
+           pst.setString(5, customerid.getText());
+         pst.setString(6, roomtype.getSelectedItem().toString());
+          pst.execute();
+           JOptionPane.showMessageDialog(null, "Succesfully submitted!!");
+           clear();
+          }
+       catch(Exception e){
+           e.printStackTrace();
+       
+       }
+    }
+    public void clear(){
+        customername.setText(null);
+        bookingid.setText(null);
+        roomno.setText(null);
+        noofnights.setText(null);
+        customerid.setText(null);
+       }
+
+    private void getfirstRecord() {
+         try {
+           rs.first();
+           for (int i=1;i<5;i++){
+               System.out.print(rs.getString(i)+"\t");
+           }
+           System.out.println();
+               
+           }
+          catch(Exception e){
+           e.printStackTrace();}
+    
 }
+    
+    
+    private void getLastRecord() {
+        try {
+           rs.last();
+           for (int i=1;i<5;i++){
+               System.out.print(rs.getString(i)+"\t");
+           }
+           System.out.println();
+               
+           }
+          catch(Exception e){
+           e.printStackTrace();}
+        
+    }
+    private void getNextRecord() {
+        try {
+                rs.first();
+                if (rs.next()==true){
+                    rs.last();
+                 for (int i=1;i<5;i++){
+                    System.out.print(rs.getString(i)+"\t");
+                }
+
+                System.out.println();
+              }else
+                    rs.beforeFirst();
+         }catch(Exception e){
+           e.printStackTrace();}
+        
+        
+    }
+
+    private void getPreviousRecord() {
+         try {
+           rs.first();
+           if (rs.previous()==true){
+               rs.last();
+            for (int i=1;i<5;i++){
+               System.out.print(rs.getString(i)+"\t");
+           }
+           
+           System.out.println();
+         }else
+               rs.afterLast();
+         }catch(Exception e){
+           e.printStackTrace();}
+        }
+
+    private void getAllRecords() {
+        try{
+            myconnection();
+            while(rs.next()){
+                for (int i =1;i<=6;i++)
+                    System.out.println(rs.getString(i)+"\t");
+                    
+                    }
+                    System.out.println();
+        }catch(Exception e){
+        System.out.println(e);
+    }
+   
+    }
+
+    private void getAllTableRecords() {
+        try{
+            myconnection();
+            DefaultTableModel model = (DefaultTableModel) table.getModel();
+            ResultSetMetaData rsmd = rs.getMetaData();
+            int n = rsmd.getColumnCount();
+            String[]data = new String[6];
+            while(rs.next()){
+                for (int i =0;i<n;i++){
+                    data[i]=rs.getString(i+1);
+                }
+                    model.addRow(data);
+            }
+        }catch(Exception e){
+        System.out.println(e);
+    }
+    }
+
+    private void updateRecord() {
+        try{
+        pst=cn.prepareStatement("UPDATE INTO BOOKINGINFO (customername=?,bookingid=,roomno=?noofnights=?,customerid=?roomtype=?)");
+           pst.setString(1, customername.getText());
+           pst.setString(2, bookingid.getText());
+           pst.setString(3, roomno.getText());
+            pst.setString(4, noofnights.getText());
+           pst.setString(5, customerid.getText());
+           pst.setString(6, roomtype.getSelectedItem().toString());
+         
+          pst.executeUpdate();
+          JOptionPane.showMessageDialog(null, "Succesfully updated");
+          }
+       catch(Exception e){
+           e.printStackTrace();
+       
+       }
+          
+        
+    }
+
+    private void deleteRecord() {
+        try{
+              pst=cn.prepareStatement("UPDATE INTO BOOKINGINFO (customername=?,bookingid=,roomno=?noofnights=?,customerid=?roomtype=?)");
+              pst.setString(1, bookingid.getText());
+              pst.executeUpdate();
+              JOptionPane.showMessageDialog(null, "Succesfully deleted");
+            clear();
+            }
+       catch(Exception e){
+           e.printStackTrace();
+            
+       }    
+        }
+        
+    
+        
+    }
